@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: wallet-web-management
+    #配置数据库连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/wallet
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 1234
+
+#mybatis的日志输出
+mybatis:
+  mapper-locations: classpath:mapper/*.xml     # 告诉 MyBatis 去 mapper 文件夹找 XML
+  type-aliases-package: com.ityihang.pojo      # 实体类所在的包，写 SQL 时可以只用类名
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #用来指定XML映射配置文件的位置
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
