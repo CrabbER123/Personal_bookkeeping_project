@@ -10,13 +10,16 @@ import org.apache.ibatis.annotations.Select;
 public interface UserMapper {
 
 
+    //注册
     @Insert("insert into user (username, password_hash, email, create_time) VALUES " +
             "(#{username},#{passwordHash},#{email},#{createTime})")
     void add(User user);
 
+    //根据用户名查找
     @Select("select * from user where username = #{username}")
     User findByUsername(String username);
 
+    //根据id查找
     @Select("select * from user where id = #{id}")
     User findById(Integer id);
 }
