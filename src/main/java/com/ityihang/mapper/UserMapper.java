@@ -1,6 +1,6 @@
 package com.ityihang.mapper;
 
-import com.ityihang.dto.RegisterRequest;
+
 import com.ityihang.pojo.User;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
