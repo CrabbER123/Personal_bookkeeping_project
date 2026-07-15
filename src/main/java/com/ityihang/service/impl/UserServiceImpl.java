@@ -46,10 +46,9 @@ public class UserServiceImpl implements UserService {
 
         String token = new JwtUtil().generateToken(user.getId());
 
-        UserResponse userResponse = new UserResponse
+        return new UserResponse
                 (user.getId(),user.getUsername(),user.getEmail(),token);
 
-        return userResponse;
     }
 
 
