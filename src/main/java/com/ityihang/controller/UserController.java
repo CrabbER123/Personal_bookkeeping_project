@@ -1,6 +1,8 @@
 package com.ityihang.controller;
 
+import com.ityihang.dto.LoginRequest;
 import com.ityihang.dto.RegisterRequest;
+import com.ityihang.dto.UserResponse;
 import com.ityihang.pojo.Result;
 import com.ityihang.pojo.User;
 import com.ityihang.service.UserService;
@@ -17,7 +19,7 @@ public class UserController {
     }
 
 
-    @PostMapping(value = "/users")
+    @PostMapping(value = "/auth/register")
     public Result insert(@RequestBody RegisterRequest registerRequest){
         log.info("添加用户");
         userService.add(registerRequest);
@@ -36,6 +38,13 @@ public class UserController {
         log.info("根据id查找:{}",id);
         User user = userService.findById(id);
         return Result.success(user);
+    }
+
+    @PostMapping("/auth/login")
+    public Result login(@RequestBody LoginRequest loginRequest) {
+        log.info("登录用户:{}",loginRequest);
+        UserResponse response = userService.login(loginRequest);
+        return Result.success(response);
     }
 
 

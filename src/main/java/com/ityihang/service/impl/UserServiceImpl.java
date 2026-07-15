@@ -1,9 +1,12 @@
 package com.ityihang.service.impl;
 
+import com.ityihang.dto.LoginRequest;
 import com.ityihang.dto.RegisterRequest;
+import com.ityihang.dto.UserResponse;
 import com.ityihang.mapper.UserMapper;
 import com.ityihang.pojo.User;
 import com.ityihang.service.UserService;
+import com.ityihang.util.JwtUtil;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +19,27 @@ public class UserServiceImpl implements UserService {
     public UserServiceImpl(UserMapper userMapper) {
         this.userMapper = userMapper;
     }
+
+    @Override
+    public UserResponse login(LoginRequest loginRequest) {
+
+        User user = userMapper.findByUsername(loginRequest.getUsername());
+        if(user == null){
+            throw new RuntimeException("用户名或者密码错误");
+        }
+
+        if(!(passwordEncoder.matches(loginRequest.getPassword(), user.getPasswordHash()))){
+            throw new RuntimeException("用户名或者密码错误");
+        }
+
+        String token = new JwtUtil().generateToken(user.getId());
+
+        UserResponse userResponse = new UserResponse
+                (user.getId(),user.getUsername(),user.getEmail(),token);
+
+        return userResponse;
+    }
+
 
 
 
