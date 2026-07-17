@@ -24,7 +24,7 @@ public class WebConfig implements WebMvcConfigurer {
     public FilterRegistrationBean<JwtAuthFilter> jwtFilter(){
         FilterRegistrationBean<JwtAuthFilter> bean = new FilterRegistrationBean<>();
         bean.setFilter(new JwtAuthFilter());
-        bean.addUrlPatterns("/users/*");
+        bean.addUrlPatterns("/users/*","/categories/*");
         bean.setOrder(1);
         return bean;
     }
