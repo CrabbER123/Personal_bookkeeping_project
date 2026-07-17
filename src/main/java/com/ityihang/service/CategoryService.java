@@ -5,7 +5,7 @@ import com.ityihang.pojo.Category;
 import java.util.List;
 
 public interface CategoryService {
-    void add(Category category);
+    void add(Category category,Integer userId);
 
     List<Category> findById(Integer id);
 

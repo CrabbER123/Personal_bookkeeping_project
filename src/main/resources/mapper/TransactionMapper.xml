@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ityihang.mapper.TransactionMapper">
+    <select id="findAll" resultType="com.ityihang.pojo.Transaction">
+        select c.name, t.amount, t.type, t.note, t.transaction_date, t.created_at
+        from transaction t inner join category c on t.category_id = c.id
+        where t.user_id=#{userId}
+        order by t.transaction_date desc;
+    </select>
+
+    <select id="findByType" resultType="com.ityihang.pojo.Transaction">
+        select c.name, t.amount, t.type, t.note, t.transaction_date, t.created_at
+        from transaction t inner join category c on t.category_id = c.id
+        where t.type = #{type} and t.user_id=#{userId}
+        order by t.transaction_date desc;
+    </select>
+
+    <select id="selectMonthlyStats" resultType="com.ityihang.dto.CategoryStats">
+        select c.name categoryName , c.type type ,sum(t.amount) amount  from transaction t inner join category c
+        on t.category_id = c.id where t.user_id = #{userId}
+        and year(t.transaction_date) = #{year}
+        and month(t.transaction_date) = #{month}
+        group by c.id ,c.name,c.type
+        order by amount desc
+    </select>
+</mapper>

@@ -24,9 +24,9 @@ public class CategoryController {
 
 
     @PostMapping
-    public Result insert(@RequestBody Category category){
+    public Result insert(@RequestBody Category category,@RequestAttribute Integer userId){
         log.info("添加类型:{}",category);
-        categoryService.add(category);
+        categoryService.add(category,userId);
         return Result.success();
     }
 

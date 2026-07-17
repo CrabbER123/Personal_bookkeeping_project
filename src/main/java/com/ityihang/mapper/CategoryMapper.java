@@ -22,4 +22,7 @@ public interface CategoryMapper {
     void deleteById(Integer id);
 
     List<Category> findByUserId(@Param("userId") Integer userId, @Param("type") String type);
+
+    @Select("select max(sort_order) from category where user_id = #{userId}")
+    Integer selectMaxOrder(Integer userId);
 }

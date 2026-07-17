@@ -17,8 +17,12 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public void add(Category category) {
+    public void add(Category category,Integer userId) {
+        category.setUserId(userId);
+        Integer maxOrder = categoryMapper.selectMaxOrder(userId);
+        category.setSortOrder(maxOrder == null ? 0 : maxOrder + 1);
         categoryMapper.add(category);
+
     }
 
     @Override

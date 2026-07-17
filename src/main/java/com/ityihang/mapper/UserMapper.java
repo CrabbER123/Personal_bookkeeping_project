@@ -24,4 +24,6 @@ public interface UserMapper {
     //根据id查找
     @Select("select * from user where id = #{id}")
     User findById(Integer id);
+
+
 }
