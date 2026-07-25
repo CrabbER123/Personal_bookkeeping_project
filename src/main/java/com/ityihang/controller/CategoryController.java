@@ -41,7 +41,7 @@ public class CategoryController {
     public Result findByUser(@RequestAttribute Integer userId ,@RequestParam(required = false) String type){
         log.info("根据用户id或者类型查询:{},{}",userId,type);
         List<Category> categoryList= categoryService.findByUser(userId,type);
-        return Result.success(category);
+        return Result.success(categoryList);
     }
 
     @PutMapping("/{id}")
