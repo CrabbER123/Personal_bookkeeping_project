@@ -25,7 +25,7 @@ public class BudgetServiceImpl implements BudgetService {
 
     @Override
     public void setBudget(BudgetRequest request, Integer userId) {
-        Budget existing = null;
+        Budget existing;
         if (request.getCategoryId() != null) {
             existing = budgetMapper.findByCategoryAndMonth(userId, request.getCategoryId(), request.getMonth(), request.getYear());
         } else {
