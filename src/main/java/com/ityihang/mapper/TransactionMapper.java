@@ -18,8 +18,8 @@ public interface TransactionMapper {
 
     List<Transaction> findByType(@Param("type") String type , @Param("userId") Integer userId);
 
-    @Update("update transaction set user_id=#{userId},category_id=#{categoryId},amount=#{amount},type=#{type},note=#{note},transaction_date=#{transactionDate}" +
-            " where id = #{id}")
+    @Update("update transaction set category_id=#{categoryId},amount=#{amount},type=#{type},note=#{note},transaction_date=#{transactionDate}" +
+            " where id = #{id} and user_id = #{userId}")
     void updateById(Transaction transaction);
 
     @Delete("delete from transaction where id = #{id}")

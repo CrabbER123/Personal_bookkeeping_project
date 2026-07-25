@@ -21,6 +21,9 @@ public interface BudgetMapper {
 
     List<Budget> findByMonth(@Param("userId") Integer userId, @Param("month") Integer month, @Param("year") Integer year);
 
-    @Select("select * from budget where user_id = #{userId} and category_id = #{categoryId} and month = #{month} and year = #{year} limit 1")
-    Budget findByCategoryAndMonth(@Param("userId") Integer userId, @Param("categoryId") Integer categoryId, @Param("month") Integer month, @Param("year") Integer year);
+   @Select("select * from budget where user_id = #{userId} and category_id = #{categoryId} and month = #{month} and year = #{year} limit 1")
+   Budget findByCategoryAndMonth(@Param("userId") Integer userId, @Param("categoryId") Integer categoryId, @Param("month") Integer month, @Param("year") Integer year);
+ 
+     @Select("select * from budget where user_id = #{userId} and category_id is null and month = #{month} and year = #{year} limit 1")
+     Budget findGlobalBudget(@Param("userId") Integer userId, @Param("month") Integer month, @Param("year") Integer year);
 }

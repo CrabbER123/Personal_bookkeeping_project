@@ -33,15 +33,15 @@ public class CategoryController {
     @GetMapping("/{id}")
     public Result findById(@PathVariable Integer id){
         log.info("根据id查询:{}",id);
-        List<Category> categoryList = categoryService.findById(id);
-        return Result.success(categoryList);
+        Category category = categoryService.findById(id);
+        return Result.success(category);
     }
 
     @GetMapping
     public Result findByUser(@RequestAttribute Integer userId ,@RequestParam(required = false) String type){
         log.info("根据用户id或者类型查询:{},{}",userId,type);
         List<Category> categoryList= categoryService.findByUser(userId,type);
-        return Result.success(categoryList);
+        return Result.success(category);
     }
 
     @PutMapping("/{id}")

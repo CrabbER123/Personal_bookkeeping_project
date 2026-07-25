@@ -7,7 +7,7 @@ import java.util.List;
 public interface CategoryService {
     void add(Category category,Integer userId);
 
-    List<Category> findById(Integer id);
+    Category findById(Integer id);
 
     void update(Category category);
 

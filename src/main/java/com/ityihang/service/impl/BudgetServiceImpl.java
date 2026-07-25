@@ -1,6 +1,7 @@
 package com.ityihang.service.impl;
 
-import com.ityihang.dto.BudgetRequest;
+ import com.ityihang.dto.BudgetRequest;
+ import org.springframework.transaction.annotation.Transactional;
 import com.ityihang.dto.BudgetResponse;
 import com.ityihang.mapper.BudgetMapper;
 import com.ityihang.pojo.Budget;
@@ -12,7 +13,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Service
+ @Service
+ @Transactional
 public class BudgetServiceImpl implements BudgetService {
 
     private final BudgetMapper budgetMapper;
@@ -26,6 +28,8 @@ public class BudgetServiceImpl implements BudgetService {
         Budget existing = null;
         if (request.getCategoryId() != null) {
             existing = budgetMapper.findByCategoryAndMonth(userId, request.getCategoryId(), request.getMonth(), request.getYear());
+        } else {
+            existing = budgetMapper.findGlobalBudget(userId, request.getMonth(), request.getYear());
         }
         if (existing != null) {
             existing.setAmount(request.getAmount());

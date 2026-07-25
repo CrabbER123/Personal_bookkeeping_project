@@ -2,12 +2,14 @@ package com.ityihang.service.impl;
 
 import com.ityihang.mapper.CategoryMapper;
 import com.ityihang.pojo.Category;
-import com.ityihang.service.CategoryService;
+ import com.ityihang.service.CategoryService;
+ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
+ @Service
+ @Transactional
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryMapper categoryMapper;
@@ -26,8 +28,9 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public List<Category> findById(Integer id) {
-        return  categoryMapper.findById(id);
+    public Category findById(Integer id) {
+                List<Category> list = categoryMapper.findById(id);
+        return list.isEmpty() ? null : list.get(0);
     }
 
     @Override

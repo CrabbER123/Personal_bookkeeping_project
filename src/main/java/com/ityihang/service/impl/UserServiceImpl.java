@@ -5,14 +5,16 @@ import com.ityihang.dto.RegisterRequest;
 import com.ityihang.dto.UserResponse;
 import com.ityihang.mapper.UserMapper;
 import com.ityihang.pojo.User;
-import com.ityihang.service.UserService;
+ import com.ityihang.service.UserService;
+ import org.springframework.transaction.annotation.Transactional;
 import com.ityihang.util.JwtUtil;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
-@Service
+ @Service
+ @Transactional
 public class UserServiceImpl implements UserService {
 
     //注入usermapper

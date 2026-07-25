@@ -43,8 +43,9 @@ public class TransactionController {
     }
 
     @PutMapping("/{id}")
-    public Result updateById(@RequestBody Transaction transaction){
+    public Result updateById(@RequestBody Transaction transaction, @RequestAttribute Integer userId){
         log.info("根据id修改:{}",transaction.getId());
+        transaction.setUserId(userId);
         transactionService.updateById(transaction);
         return Result.success();
     }

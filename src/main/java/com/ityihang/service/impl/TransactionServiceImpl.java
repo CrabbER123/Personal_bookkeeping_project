@@ -6,12 +6,14 @@ import com.ityihang.mapper.TransactionMapper;
 import com.ityihang.pojo.Transaction;
 import com.ityihang.service.TransactionService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@Transactional
 public class TransactionServiceImpl implements TransactionService {
     private final TransactionMapper transactionMapper;
 
@@ -52,23 +54,23 @@ public class TransactionServiceImpl implements TransactionService {
         List<CategoryStats> categoryStatsList = transactionMapper.selectMonthlyStats(month,year,userId);
 
         BigDecimal totalIncome = BigDecimal.ZERO;
-        BigDecimal totalExpanse = BigDecimal.ZERO;
+        BigDecimal totalExpense = BigDecimal.ZERO;
 
         for(CategoryStats stats : categoryStatsList){
             if("income".equals(stats.getType())){
                 totalIncome = totalIncome.add(stats.getAmount());
             }else{
-                totalExpanse=totalExpanse.add(stats.getAmount());
+                totalExpense=totalExpense.add(stats.getAmount());
             }
         }
 
         for (CategoryStats stats : categoryStatsList) {
-            if("expense".equals(stats.getType())&&totalExpanse.compareTo(BigDecimal.ZERO) > 0){
-                double pct = stats.getAmount().doubleValue() / totalExpanse.doubleValue() * 100;
+            if("expense".equals(stats.getType())&&totalExpense.compareTo(BigDecimal.ZERO) > 0){
+                double pct = stats.getAmount().doubleValue() / totalExpense.doubleValue() * 100;
                 stats.setPercentage(Math.round(pct * 10.0) / 10.0);
             }
         }
 
-        return new MonthlyStatsResponse(totalIncome,totalExpanse,categoryStatsList);
+        return new MonthlyStatsResponse(totalIncome,totalExpense,categoryStatsList);
     }
 }

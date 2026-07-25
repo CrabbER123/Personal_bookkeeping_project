@@ -9,8 +9,8 @@ import java.util.Date;
 
 public class JwtUtil {
     //KEY
-    private final String SECRET = "ityihang.personalbookkeepingproject.walletkey";
-    private final SecretKey KEY = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+     private static final String SECRET = "ityihang.personalbookkeepingproject.walletkey";
+     private static final SecretKey KEY = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
 
     //生成令牌
     public String generateToken(Integer userId) {
