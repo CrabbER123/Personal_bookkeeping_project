@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+ <head><meta charset="UTF-8"><title>个人记账</title><style>*{box-sizing:border-box}</style></head>
+<body style="font-family:sans-serif;background:#f0f2f5;height:100vh;display:flex;align-items:center;justify-content:center;margin:0">
+<div style="background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.1);width:380px;padding:32px">
+<h1 style="text-align:center;font-size:22px;margin-bottom:24px">个人记账</h1>
+<div id="loginForm">
+<p style="margin-bottom:12px"><input id="u" placeholder="用户名" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:6px;font-size:14px"></p>
+<p style="margin-bottom:12px"><input id="p" type="password" placeholder="密码" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:6px;font-size:14px"></p>
+<button onclick="login()" style="width:100%;padding:10px;border:none;border-radius:6px;font-size:15px;cursor:pointer;color:#fff;background:#1677ff">登录</button>
+<p id="err" style="color:#ff4d4f;font-size:13px;margin-top:8px;display:none"></p>
+<p style="margin-top:12px;text-align:center;font-size:13px;color:#666">没有账号？<a href="#" onclick="showReg()">注册</a></p>
+</div>
+<div id="regForm" style="display:none">
+<p style="margin-bottom:12px"><input id="ru" placeholder="用户名" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:6px;font-size:14px"></p>
+<p style="margin-bottom:12px"><input id="rp" type="password" placeholder="密码" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:6px;font-size:14px"></p>
+<p style="margin-bottom:12px"><input id="re" placeholder="邮箱" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:6px;font-size:14px"></p>
+<button onclick="reg()" style="width:100%;padding:10px;border:none;border-radius:6px;font-size:15px;cursor:pointer;color:#fff;background:#1677ff">注册</button>
+<p id="regErr" style="color:#ff4d4f;font-size:13px;margin-top:8px;display:none"></p>
+<p style="margin-top:12px;text-align:center;font-size:13px;color:#666">已有账号？<a href="#" onclick="showLogin()">登录</a></p>
+</div>
+</div>
+<script>
+function showErr(e,m){var x=document.getElementById(e);x.style.display='block';x.textContent=m}
+function showReg(){document.getElementById('loginForm').style.display='none';document.getElementById('regForm').style.display='block';document.getElementById('err').style.display='none'}
+function showLogin(){document.getElementById('regForm').style.display='none';document.getElementById('loginForm').style.display='block';document.getElementById('regErr').style.display='none'}
+async function login(){var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim();if(!u||!p){showErr('err','请填写完整');return}var r=await fetch('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})}).then(function(r){return r.json()}).catch(function(){return{error:'请求失败'}});if(r.code===1){localStorage.setItem('token',r.data.token);localStorage.setItem('userId',r.data.id);window.location.href='/dashboard.html'}else{showErr('err',r.msg||'登录失败')}}
+async function reg(){var u=document.getElementById('ru').value.trim(),p=document.getElementById('rp').value.trim(),e=document.getElementById('re').value.trim();if(!u||!p){showErr('regErr','请填写完整');return}var r=await fetch('/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p,email:e})}).then(function(r){return r.json()}).catch(function(){return{error:'请求失败'}});if(r.code===1){showErr('regErr','注册成功,点击登录切换');document.getElementById('regErr').style.color='#52c41a'}else{showErr('regErr',r.msg||'注册失败')}}
+</script>
+</body>
+</html>

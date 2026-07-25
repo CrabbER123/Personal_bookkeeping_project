@@ -1,7 +1,6 @@
 package com.ityihang.mapper;
 
 import com.ityihang.dto.CategoryStats;
-import com.ityihang.dto.MonthlyStatsResponse;
 import com.ityihang.pojo.Transaction;
 import org.apache.ibatis.annotations.*;
 
@@ -17,7 +16,7 @@ public interface TransactionMapper {
 
     List<Transaction> findAll(@Param("userId") Integer userId);
 
-    List<Transaction> findByType(String type , @Param("userId") Integer userId);
+    List<Transaction> findByType(@Param("type") String type , @Param("userId") Integer userId);
 
     @Update("update transaction set user_id=#{userId},category_id=#{categoryId},amount=#{amount},type=#{type},note=#{note},transaction_date=#{transactionDate}" +
             " where id = #{id}")

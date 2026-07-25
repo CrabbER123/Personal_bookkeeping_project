@@ -10,17 +10,21 @@ public class JwtAuthFilter implements Filter {
 
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        // 把通用的 request 转成 HTTP 版本，才能用 getHeader()
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
 
-        // 现在 req 就能调 getHeader 了
+        // 放行 OPTIONS 请求（浏览器跨域预检）
+        if ("OPTIONS".equalsIgnoreCase(req.getMethod())) {
+            chain.doFilter(request, response);
+            return;
+        }
+
         String authHeader = req.getHeader("Authorization");
 
         if(authHeader == null || !authHeader.startsWith("Bearer ")){
             res.setStatus(401);
             res.setContentType("application/json;charset=utf-8");
-            res.getWriter().write("{\"error\":\"需要登录\"}");
+            res.getWriter().write("{\"code\":0,\"msg\":\"需要登录\",\"data\":null}");
             return;
         }
 
@@ -29,7 +33,7 @@ public class JwtAuthFilter implements Filter {
         if(!new JwtUtil().validateToken(token)){
             res.setStatus(401);
             res.setContentType("application/json;charset=utf-8");
-            res.getWriter().write("{\"error\":\"令牌无效或已过期\"}");
+            res.getWriter().write("{\"code\":0,\"msg\":\"令牌无效或已过期\",\"data\":null}");
             return;
         }
 
