@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ityihang.mapper.BudgetMapper">
+    <select id="findByMonth" resultType="com.ityihang.pojo.Budget">
+        select b.*, c.name as categoryName, ifnull(sum(t.amount), 0) as spent
+        from budget b
+        left join category c on b.category_id = c.id
+        left join transaction t on b.category_id = t.category_id
+            and year(t.transaction_date) = b.year
+            and month(t.transaction_date) = b.month
+            and t.user_id = b.user_id
+        where b.user_id = #{userId} and b.month = #{month} and b.year = #{year}
+        group by b.id, c.name
+    </select>
+</mapper>
